@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { routePath, t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const l = t(locale).legal;
+const gap = locale === 'zh' ? '' : ' ';
+const email = site.contactEmailPublic ? site.contactEmail : '';
+
+const contactLink = `<a href="${routePath(locale, 'contact')}">${t(locale).contact.title}</a>`;
+const securityLink = '<a href="/.well-known/security.txt">security.txt</a>';
+const repoLink = `<a href="${site.repo}" rel="noreferrer">${site.repo.replace('https://', '')}</a>`;
+---
+
+<Base title={l.title} description={l.description} locale={locale} route="legal">
+  <p class="kicker">{l.kicker}</p>
+  <h1>{l.title}</h1>
+  <div class="prose">
+    <p set:html={l.intro(site.githubHandle)} />
+    <h2>{l.hostingH}</h2>
+    <p set:html={`${l.hostingP}${gap}${site.reposPublic ? l.repoPublic(repoLink) : l.repoPrivate}`} />
+    <h2>{l.dataH}</h2>
+    <p set:html={l.dataP} />
+    <h2>{l.contactH}</h2>
+    <p set:html={l.contactP(contactLink, securityLink, email)} />
+    <h2>{l.contentH}</h2>
+    <p set:html={l.contentP(site.domain, Boolean(email))} />
+  </div>
+</Base>

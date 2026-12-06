@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Facts from '../components/Facts.astro';
+import SkillGrid from '../components/SkillGrid.astro';
+import ProjectList from '../components/ProjectList.astro';
+import PostList from '../components/PostList.astro';
+import { publishedPosts } from '../lib/posts';
+import { site } from '../data/site';
+import { routePath, t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const h = d.home;
+const posts = await publishedPosts(locale);
+---
+
+<Base title={h.title} description={h.description} locale={locale} route="home">
+  <p class="kicker">{h.kicker}</p>
+  <h1>Void Lark</h1>
+  <p class="lede">{h.lede}</p>
+  <Facts locale={locale} />
+  <div class="actions">
+    <a class="action primary" href={routePath(locale, 'projects')}>{h.actionProjects}</a>
+    <a class="action" href={routePath(locale, 'contact')}>{h.actionContact}</a>
+  </div>
+
+  <section aria-labelledby="competences-titre">
+    <h2 id="competences-titre">{h.skillsTitle}</h2>
+    <p class="section-lead">{h.skillsLead}</p>
+    <SkillGrid locale={locale} />
+  </section>
+
+  <section aria-labelledby="projets-titre">
+    <h2 id="projets-titre">{h.projectsTitle}</h2>
+    <p class="section-lead">
+      {site.reposPublic ? h.projectsLeadPublic : h.projectsLeadPrivate}
+    </p>
+    <ProjectList locale={locale} level={3} />
+  </section>
+
+  <section aria-labelledby="blog-titre">
+    <h2 id="blog-titre">{h.blogTitle}</h2>
+    <p class="section-lead">{h.blogLead}</p>
+    <PostList posts={posts} heading="h3" locale={locale} />
+    <p><a href={routePath(locale, 'blog')}>{h.allNotes}</a></p>
+  </section>
+</Base>

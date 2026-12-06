@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatDate, isoDate } from '../lib/dates';
+import { postHref, postPaths, publishedPosts, type Post } from '../lib/posts';
+import { t, type Locale } from '../i18n';
+import { render } from 'astro:content';
+
+interface Props {
+  post: Post;
+  locale: Locale;
+}
+
+const { post, locale } = Astro.props;
+const p = t(locale).post;
+const { Content } = await render(post);
+const posts = await publishedPosts(locale);
+const index = posts.findIndex((item) => item.id === post.id);
+const newer = index > 0 ? posts[index - 1] : undefined;
+const older = index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined;
+const paths = await postPaths(post);
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  locale={locale}
+  route="post"
+  paths={paths}
+  ogType="article"
+  published={post.data.pubDate}
+>
+  <article class="prose">
+    <p class="kicker">{p.kicker}</p>
+    <h1>{post.data.title}</h1>
+    <p class="meta">
+      <time datetime={isoDate(post.data.pubDate)}>
+        {p.published}{locale === 'zh' ? '' : ' '}{formatDate(post.data.pubDate, locale)}
+      </time>
+    </p>
+    {
+      post.data.tags.length > 0 && (
+        <ul class="tags" aria-label={p.topics}>
+          {post.data.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+    {post.data.template && <p class="note">{p.templateNote}</p>}
+    <Content />
+  </article>
+  <nav class="pager" aria-label={p.pager}>
+    {
+      older && (
+        <a href={postHref(older)}>{p.older}{older.data.title}</a>
+      )
+    }
+    {
+      newer && (
+        <a href={postHref(newer)}>{p.newer}{newer.data.title}</a>
+      )
+    }
+    <a href={`${locale === 'fr' ? '' : `/${locale}`}/blog/`}>{p.all}</a>
+  </nav>
+</Base>

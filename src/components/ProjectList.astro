@@ -1,0 +1,39 @@
+---
+import { projects, site } from '../data/site';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  level: 2 | 3;
+}
+
+const { locale, level } = Astro.props;
+const d = t(locale);
+const Heading = level === 2 ? 'h2' : 'h3';
+---
+
+<ul class="card-grid">
+  {
+    projects.map((project) => (
+      <li>
+        <article class="card" aria-labelledby={`${project.slug}-title`}>
+          <p class="badge">{d.ui.status}</p>
+          <Heading id={`${project.slug}-title`}>
+            {site.reposPublic ? (
+              <a href={project.url} rel="noreferrer">
+                {project.slug}
+                <span class="sr-only">{d.ui.external}</span>
+              </a>
+            ) : (
+              project.slug
+            )}
+          </Heading>
+          <p>{d.projects[project.slug]}</p>
+          <p class="repo">
+            {site.reposPublic ? project.url.replace('https://', '') : d.ui.privateRepo}
+          </p>
+        </article>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { site } from '../data/site';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const p = t(locale).projectsPage;
+// Pas d’espace entre deux phrases chinoises.
+const gap = locale === 'zh' ? '' : ' ';
+---
+
+<Base title={p.title} description={p.description} locale={locale} route="projects">
+  <p class="kicker">{site.reposPublic ? p.kickerPublic : p.kickerPrivate}</p>
+  <h1>{p.title}</h1>
+  <p class="lede">
+    {(site.reposPublic ? p.ledePublic : p.ledePrivate) + gap + p.ledeCommon}
+  </p>
+  <ProjectList locale={locale} level={2} />
+</Base>

@@ -1,0 +1,21 @@
+---
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+---
+
+<ul class="skill-grid">
+  {
+    d.skills.map((skill) => (
+      <li class="skill">
+        <h3>{skill.title}</h3>
+        <p>{skill.text}</p>
+      </li>
+    ))
+  }
+</ul>

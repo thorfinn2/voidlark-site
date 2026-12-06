@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { publishedPosts } from '../lib/posts';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const b = t(locale).blog;
+const posts = await publishedPosts(locale);
+---
+
+<Base title={b.title} description={b.description} locale={locale} route="blog">
+  <p class="kicker">{b.kicker}</p>
+  <h1>{b.title}</h1>
+  <p class="lede">{b.lede}</p>
+  <PostList posts={posts} heading="h2" locale={locale} />
+</Base>

@@ -1,0 +1,71 @@
+---
+import Logo from './Logo.astro';
+import {
+  locales,
+  htmlLang,
+  switchLabel,
+  languageName,
+  routePath,
+  switchTarget,
+  t,
+  type Locale,
+  type RouteKey,
+} from '../i18n';
+
+interface Props {
+  locale: Locale;
+  route: RouteKey;
+  /** Adresse de chaque traduction, pour une note de blog. */
+  paths?: Record<Locale, string>;
+}
+
+const { locale, route, paths } = Astro.props;
+const d = t(locale);
+const current = route === 'notfound' ? null : switchTarget(route);
+// Une note a une adresse par langue (paths) ; la 404 renvoie vers l’accueil.
+const target = switchTarget(route);
+
+const items = [
+  { key: 'home', label: d.ui.nav.home },
+  { key: 'projects', label: d.ui.nav.projects },
+  { key: 'blog', label: d.ui.nav.blog },
+  { key: 'contact', label: d.ui.nav.contact },
+] as const;
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={routePath(locale, 'home')}>
+      <Logo />
+      <span>Void Lark</span>
+    </a>
+    <nav class="nav" aria-label={d.ui.mainNav}>
+      {
+        items.map((item) => (
+          <a
+            href={routePath(locale, item.key)}
+            aria-current={current === item.key ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <div class="lang-switch" role="group" aria-label={d.ui.langLabel}>
+        {
+          locales.map((code) => (
+            <a
+              href={route === 'post' && paths ? paths[code] : routePath(code, target)}
+              hreflang={htmlLang[code]}
+              lang={htmlLang[code]}
+              aria-label={languageName[code]}
+              aria-current={code === locale ? 'true' : undefined}
+              data-lang-switch={code}
+            >
+              {switchLabel[code]}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, htmlLang, locales } from '../i18n';
+// GitHub Pages sert un seul fichier 404.html : la page est donc trilingue (FR, EN, 中文).
+---
+
+<Base
+  title={t('fr').notFound.title}
+  description={t('fr').notFound.description}
+  locale="fr"
+  route="notfound"
+  noindex
+>
+  <p class="kicker">404</p>
+  {
+    locales.map((code, index) => {
+      const n = t(code).notFound;
+      return (
+        <section lang={code === 'fr' ? undefined : htmlLang[code]} aria-labelledby={`nf-${code}`}>
+          {index === 0 ? <h1 id={`nf-${code}`}>{n.title}</h1> : <h2 id={`nf-${code}`}>{n.title}</h2>}
+          <p class="lede">{n.lede}</p>
+          <div class="actions">
+            <a class="action primary" href={code === 'fr' ? '/' : `/${code}/`}>
+              {n.back}
+            </a>
+          </div>
+        </section>
+      );
+    })
+  }
+</Base>

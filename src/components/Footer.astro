@@ -1,0 +1,26 @@
+---
+import { site } from '../data/site';
+import { routePath, rssPath, t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const email = site.contactEmailPublic ? site.contactEmail : '';
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-name">© {site.year} Void Lark</p>
+    <p class="footer-note">{d.ui.footerNote}</p>
+    <nav class="footer-nav" aria-label={d.ui.footerNav}>
+      <a href={routePath(locale, 'legal')}>{d.ui.notices}</a>
+      <a href="/.well-known/security.txt">security.txt</a>
+      <a href={rssPath(locale)}>{d.ui.rss}</a>
+      <a href={site.github} rel="noreferrer">GitHub</a>
+      {email && <a href={`mailto:${email}`}>{email}</a>}
+    </nav>
+  </div>
+</footer>

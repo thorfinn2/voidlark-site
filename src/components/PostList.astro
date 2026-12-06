@@ -1,0 +1,39 @@
+---
+import { formatDate, isoDate } from '../lib/dates';
+import { postHref, type Post } from '../lib/posts';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  posts: Post[];
+  heading: 'h2' | 'h3';
+  locale?: Locale;
+}
+
+const { posts, heading, locale = 'fr' } = Astro.props;
+const Heading = heading;
+const d = t(locale);
+---
+
+{
+  posts.length === 0 ? (
+    <p>{d.blog.empty}</p>
+  ) : (
+    <ol class="post-list">
+      {posts.map((post) => (
+        <li>
+          <article aria-labelledby={`post-${post.id.replace('/', '-')}`}>
+            <p class="meta">
+              <time datetime={isoDate(post.data.pubDate)}>
+                {formatDate(post.data.pubDate, locale)}
+              </time>
+            </p>
+            <Heading id={`post-${post.id.replace('/', '-')}`}>
+              <a href={postHref(post)}>{post.data.title}</a>
+            </Heading>
+            <p>{post.data.description}</p>
+          </article>
+        </li>
+      ))}
+    </ol>
+  )
+}
