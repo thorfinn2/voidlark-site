@@ -7,6 +7,12 @@ Portfolio et notes de labo (réseaux, Linux, cloud, sécurité), publiés sous l
 
 *A static Astro portfolio for network and security labs, served at voidlark.me, in French (default), English and Simplified Chinese, with a strict CSP and a single tiny local script for language choice.* · *一个静态的 Astro 作品集,展示网络与安全实验项目，提供法语（默认）、英语和简体中文三种语言。*
 
+## À quoi ça sert
+
+C’est la vitrine des projets. Un recruteur ouvre [voidlark.me](https://voidlark.me) et, en deux minutes, voit les labs (réseau, cloud, sécurité) et les liens vers le code sur GitHub.
+
+Le site est statique, servi par GitHub Pages, et n’ajoute ni mesure d’audience ni cookie.
+
 Le compte GitHub lié aux dépôts est `thorfinn2`.
 
 ## Stack
