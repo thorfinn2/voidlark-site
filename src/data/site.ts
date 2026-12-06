@@ -6,11 +6,7 @@ export const site = {
   githubHandle: 'thorfinn2',
   repo: 'https://github.com/thorfinn2/voidlark-site',
   issues: 'https://github.com/thorfinn2/voidlark-site/issues',
-  // false tant que les dépôts GitHub sont privés : aucun lien vers eux (ils répondraient 404).
-  // Passer à true quand le propriétaire les publie : les cartes et les liens réapparaissent.
-  reposPublic: false,
-  // Adresse professionnelle du domaine, sans nom civil. Laisser contactEmailPublic à false
-  // tant que la boîte et le transfert DNS n'existent pas (la zone a aujourd'hui un MX nul).
+  reposPublic: true,
   contactEmail: 'contact@voidlark.me',
   contactEmailPublic: false,
   year: 2026,

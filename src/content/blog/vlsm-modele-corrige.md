@@ -105,7 +105,6 @@ Même parent, autres besoins. Je duplique le fichier de cette note et je ne gard
 
 ## Reprendre ce modèle
 
-1. Copier `src/content/blog/vlsm-modele-corrige.md`.
-2. Changer le titre, la date et l’énoncé.
-3. Refaire le tri, le tableau et les six contrôles.
-4. Laisser `draft: true` tant que les plages ne sont pas revérifiées à la main.
+1. Changer le titre, la date et l’énoncé.
+2. Refaire le tri, le tableau et les six contrôles.
+3. Revérifier les plages à la main avant de considérer le corrigé comme bon.

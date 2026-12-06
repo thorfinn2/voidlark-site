@@ -78,7 +78,6 @@ Un blocage des essais répétés, par exemple avec un outil du type fail2ban, vi
 
 ## Reprendre ce modèle
 
-1. Copier `src/content/blog/ssh-vm-labo.md`.
-2. Remplacer les versions, le nom d’utilisateur et le nom de l’unité systemd par ceux de la VM.
-3. Coller l’extrait réel, pas un extrait plus dur que ce qui a été testé.
-4. Laisser `draft: true` tant que l’essai «&nbsp;ancienne session encore ouverte&nbsp;» n’est pas fait.
+1. Remplacer les versions, le nom d’utilisateur et le nom de l’unité systemd par ceux de la VM.
+2. Coller l’extrait réel, pas un extrait plus dur que ce qui a été testé.
+3. Ne valider la fiche qu’après l’essai «&nbsp;ancienne session encore ouverte&nbsp;».

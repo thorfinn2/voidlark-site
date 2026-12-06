@@ -86,13 +86,13 @@ export const en: Dict = {
     title: 'Contact',
     descriptionEmail: (email: string) => `Contact Void Lark at ${email}, or through GitHub.`,
     descriptionNoEmail:
-      'Contact Void Lark through GitHub. A professional address on the domain may be added.',
+      'Contact Void Lark through GitHub.',
     kickerEmail: 'Two channels',
     kickerNoEmail: 'One public channel',
     ledeEmail:
       'For a work-study placement or a question about a note, write to the professional address on this domain, or use GitHub. For a security report, follow security.txt.',
     ledeNoEmail:
-      'For a work-study placement, a question about a note or a report, the public channel is GitHub. A professional address on voidlark.me may be added once the mailbox exists. No personal address is published.',
+      'For a work-study placement, a question about a note or a report, the public channel is GitHub.',
     github: 'GitHub profile',
     repo: 'Source repository of this site',
     issues: 'Repository issues',
@@ -122,7 +122,7 @@ export const en: Dict = {
   blog: {
     title: 'Blog',
     description:
-      'Void Lark lab notes on networking, CCNA, Linux and security. The first posts are templates to be completed.',
+      'Void Lark lab notes on networking, CCNA, Linux and security.',
     kicker: 'Lab',
     lede: 'Lab notes written in French, then translated into English and Chinese, as coursework and labs go along. A template is marked by a banner at the top of the article: the method is worked through, the text is meant to be reused.',
     empty: 'No notes published yet.',

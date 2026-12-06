@@ -36,7 +36,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` enchaîne le contrôle de types (`astro check`), la génération, puis `scripts/verify-build.mjs`. Le script vérifie le CNAME, `security.txt`, la présence des trois projets (et l’absence de lien vers les dépôts tant qu’ils sont privés, voir `reposPublic` dans `src/data/site.ts`), les trois langues (`/`, `/en/`, `/zh/` : `lang`, `hreflang`, sélecteur, canonical, plan du site, 404), l’absence de tout script autre que `lang.js` et de pisteur, et les enregistrements décrits dans `docs/DNS.md`.
+`npm run build` enchaîne le contrôle de types (`astro check`), la génération, puis `scripts/verify-build.mjs`. Le script vérifie le CNAME, `security.txt`, la présence des trois projets et de leurs liens GitHub (`reposPublic` dans `src/data/site.ts`), les trois langues (`/`, `/en/`, `/zh/` : `lang`, `hreflang`, sélecteur, canonical, plan du site, 404), l’absence de tout script autre que `lang.js` et de pisteur, et les enregistrements décrits dans `docs/DNS.md`.
 
 ## Déploiement
 
@@ -84,7 +84,7 @@ Pas de mesure d’audience, pas de cookie ajouté par le site, pas de secret dan
 | `public/.well-known/security.txt` | Divulgation |
 | `docs/DNS.md` | Zone Namecheap |
 
-Les labos liés, tous en cours : `voidlark-cloudlab`, `voidlark-secapi`, `voidlark-homelab`. Tant que `reposPublic` est faux dans `src/data/site.ts`, le site les décrit sans lien GitHub (un lien vers un dépôt privé répondrait 404). Passer le drapeau à `true` seulement quand les dépôts sont publics.
+Les labos liés, tous en cours : [`voidlark-cloudlab`](https://github.com/thorfinn2/voidlark-cloudlab), [`voidlark-secapi`](https://github.com/thorfinn2/voidlark-secapi), [`voidlark-homelab`](https://github.com/thorfinn2/voidlark-homelab).
 
 ## Ajouter une note
 
@@ -104,7 +104,7 @@ key: mon-sujet    # à mettre seulement dans les traductions
 ---
 ```
 
-`draft: true` exclut la note du site et des flux RSS. Les titres dans le Markdown commencent au niveau 2 : le titre de page est déjà un `h1`. Une note qui existe dans une seule langue fait échouer `verify-build.mjs`. Les notes actuelles portent encore `template: true` (exemple VLSM, accès SSH de labo) : les remplacer plus tard par des retours d'expérience tirés des labos, sans les présenter comme des modèles.
+`draft: true` exclut la note du site et des flux RSS. Les titres dans le Markdown commencent au niveau 2 : le titre de page est déjà un `h1`. Une note qui existe dans une seule langue fait échouer `verify-build.mjs`.
 
 ## Langues
 

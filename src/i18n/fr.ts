@@ -85,13 +85,13 @@ export const fr = {
     title: 'Contact',
     descriptionEmail: (email: string) => `Contacter Void Lark : ${email}, ou via GitHub.`,
     descriptionNoEmail:
-      'Contacter Void Lark via GitHub. Une adresse professionnelle du domaine pourra être ajoutée.',
+      'Contacter Void Lark via GitHub.',
     kickerEmail: 'Deux canaux',
     kickerNoEmail: 'Un canal public',
     ledeEmail:
       'Pour une alternance ou une question sur une note, écrivez à l’adresse professionnelle du domaine, ou passez par GitHub. Pour un signalement de sécurité, suivez security.txt.',
     ledeNoEmail:
-      'Pour une alternance, une question sur une note, ou un signalement, le canal public est GitHub. Une adresse professionnelle sur voidlark.me pourra être ajoutée une fois la boîte créée. Aucune adresse personnelle n’est publiée.',
+      'Pour une alternance, une question sur une note, ou un signalement, le canal public est GitHub.',
     github: 'Profil GitHub',
     repo: 'Dépôt de ce site',
     issues: 'Issues du dépôt',
@@ -121,7 +121,7 @@ export const fr = {
   blog: {
     title: 'Blog',
     description:
-      'Notes de labo de Void Lark : réseaux, CCNA, Linux et sécurité. Les premiers billets sont des modèles à compléter.',
+      'Notes de labo de Void Lark : réseaux, CCNA, Linux et sécurité.',
     kicker: 'Labo',
     lede: 'Notes de labo écrites en français, puis traduites en anglais et en chinois, au fil des cours et des TP. Un modèle se reconnaît au bandeau en tête d’article : la méthode est travaillée, le texte est fait pour être repris.',
     empty: 'Aucune note publiée pour l’instant.',

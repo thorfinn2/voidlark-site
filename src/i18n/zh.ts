@@ -83,13 +83,13 @@ export const zh: Dict = {
   contact: {
     title: '联系方式',
     descriptionEmail: (email: string) => `通过 ${email} 或 GitHub 联系 Void Lark。`,
-    descriptionNoEmail: '请通过 GitHub 联系 Void Lark。之后可能会增设本域名下的专用工作邮箱。',
+    descriptionNoEmail: '请通过 GitHub 联系 Void Lark。',
     kickerEmail: '两种联系方式',
     kickerNoEmail: '公开联系渠道',
     ledeEmail:
       '如需洽谈工学交替（alternance）岗位，或对某篇笔记有疑问，请写信至本域名下的工作邮箱，或通过 GitHub 联系。安全问题请按 security.txt 的说明报告。',
     ledeNoEmail:
-      '洽谈工学交替（alternance）岗位、询问笔记内容或报告问题，请通过 GitHub 联系。待邮箱建好后，可能会增设 voidlark.me 下的专用工作邮箱。本站不公布任何个人邮箱地址。',
+      '洽谈工学交替（alternance）岗位、询问笔记内容或报告问题，请通过 GitHub 联系。',
     github: 'GitHub 主页',
     repo: '本站源码仓库',
     issues: '仓库 Issues',
@@ -118,7 +118,7 @@ export const zh: Dict = {
   blog: {
     title: '博客',
     description:
-      'Void Lark 的实验笔记：网络、CCNA、Linux 与安全。前几篇是待完善的模板。',
+      'Void Lark 的实验笔记：网络、CCNA、Linux 与安全。',
     kicker: '实验',
     lede: '这些实验笔记先用法语撰写，再翻译成英语和中文，随课程与实操逐步积累。文章顶部带有横幅的是模板：方法已经过实际推演，文字则供日后复用。',
     empty: '暂无已发布的笔记。',

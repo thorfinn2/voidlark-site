@@ -79,7 +79,6 @@ Blocking repeated attempts, for example with a tool such as fail2ban, comes afte
 
 ## Reusing this template
 
-1. Copy `src/content/blog/en/ssh-access-linux-vm.md`.
-2. Replace the versions, the user name and the systemd unit name with those of the VM.
-3. Paste the real excerpt, not a stricter one than what was tested.
-4. Keep `draft: true` until the "old session still open" test has been done.
+1. Replace the versions, the user name and the systemd unit name with those of the VM.
+2. Paste the real excerpt, not a stricter one than what was tested.
+3. Only treat the note as complete after the "old session still open" test has been done.

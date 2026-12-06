@@ -106,7 +106,6 @@ At the end, one sentence is enough for the remaining space: from which address t
 
 ## Reusing this template
 
-1. Copy `src/content/blog/en/vlsm-ccna-worked-example.md`.
-2. Change the title, the date and the problem statement.
-3. Redo the sorting, the table and the six checks.
-4. Keep `draft: true` until the ranges have been re-verified by hand.
+1. Change the title, the date and the problem statement.
+2. Redo the sorting, the table and the six checks.
+3. Re-verify the ranges by hand before treating the worked example as complete.
