@@ -3,7 +3,7 @@ import { buildFeed } from '../../lib/feed';
 import type { Locale } from '../../i18n';
 
 export function getStaticPaths() {
-  return [{ params: { locale: 'en' } }, { params: { locale: 'zh' } }];
+  return [{ params: { locale: 'en' } }];
 }
 
 export async function GET(context: APIContext) {

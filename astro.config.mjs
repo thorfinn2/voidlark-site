@@ -12,10 +12,9 @@ export default defineConfig({
     format: 'directory',
     inlineStylesheets: 'never',
   },
-  // Routage i18n intégré à Astro : le français (défaut) reste à la racine, /en/ et /zh/ ont un préfixe.
   i18n: {
     defaultLocale: 'fr',
-    locales: ['fr', 'en', 'zh'],
+    locales: ['fr', 'en'],
     routing: {
       prefixDefaultLocale: false,
     },
@@ -25,7 +24,7 @@ export default defineConfig({
       filter: (page) => !page.includes('/404'),
       i18n: {
         defaultLocale: 'fr',
-        locales: { fr: 'fr', en: 'en', zh: 'zh-Hans' },
+        locales: { fr: 'fr', en: 'en' },
       },
     }),
   ],

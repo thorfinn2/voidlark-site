@@ -10,7 +10,6 @@ const options = {
 const formatters: Record<Locale, Intl.DateTimeFormat> = {
   fr: new Intl.DateTimeFormat('fr-FR', options),
   en: new Intl.DateTimeFormat('en-GB', options),
-  zh: new Intl.DateTimeFormat('zh-CN', options),
 };
 
 export function formatDate(date: Date, locale: Locale = 'fr'): string {

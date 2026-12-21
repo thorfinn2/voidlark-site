@@ -14,7 +14,6 @@ const posts = await publishedPosts(locale);
 ---
 
 <Base title={b.title} description={b.description} locale={locale} route="blog">
-  <p class="kicker">{b.kicker}</p>
   <h1>{b.title}</h1>
   <p class="lede">{b.lede}</p>
   <PostList posts={posts} heading="h2" locale={locale} />

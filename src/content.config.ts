@@ -12,8 +12,7 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     template: z.boolean().default(false),
-    lang: z.enum(['fr', 'en', 'zh']).default('fr'),
-    // Clé commune aux traductions d’une même note ; absente = nom du fichier français.
+    lang: z.enum(['fr', 'en']).default('fr'),
     key: z.string().optional(),
   }),
 });

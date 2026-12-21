@@ -30,11 +30,10 @@ const paths = await postPaths(post);
   published={post.data.pubDate}
 >
   <article class="prose">
-    <p class="kicker">{p.kicker}</p>
     <h1>{post.data.title}</h1>
     <p class="meta">
       <time datetime={isoDate(post.data.pubDate)}>
-        {p.published}{locale === 'zh' ? '' : ' '}{formatDate(post.data.pubDate, locale)}
+        {p.published}{' '}{formatDate(post.data.pubDate, locale)}
       </time>
     </p>
     {

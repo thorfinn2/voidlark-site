@@ -2,6 +2,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { rssLanguage, t, type Locale } from '../i18n';
 import { postHref, publishedPosts } from './posts';
+import { site } from '../data/site';
 
 export async function buildFeed(context: APIContext, locale: Locale) {
   if (!context.site) {
@@ -11,7 +12,7 @@ export async function buildFeed(context: APIContext, locale: Locale) {
   const posts = await publishedPosts(locale);
 
   return rss({
-    title: 'Void Lark',
+    title: site.name,
     description: t(locale).rss.description,
     site: context.site,
     trailingSlash: true,

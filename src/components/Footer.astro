@@ -1,6 +1,6 @@
 ---
 import { site } from '../data/site';
-import { routePath, rssPath, t, type Locale } from '../i18n';
+import { routePath, t, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -8,19 +8,22 @@ interface Props {
 
 const { locale } = Astro.props;
 const d = t(locale);
-const email = site.contactEmailPublic ? site.contactEmail : '';
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" id="contact">
   <div class="wrap">
-    <p class="footer-name">© {site.year} Void Lark</p>
-    <p class="footer-note">{d.ui.footerNote}</p>
+    <h2>{d.home.contactTitle}</h2>
+    <p>{d.home.contactLead}</p>
     <nav class="footer-nav" aria-label={d.ui.footerNav}>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={site.linkedin} rel="noopener noreferrer">{d.ui.linkedin}</a>
+      <a href={site.github} rel="noopener noreferrer">{d.ui.github}</a>
+    </nav>
+    <p class="updated">{d.ui.updated} {site.updatedLabel[locale]}</p>
+    <nav class="footer-nav secondary" aria-label={d.ui.notices}>
       <a href={routePath(locale, 'legal')}>{d.ui.notices}</a>
+      <a href={routePath(locale, 'blog')}>{d.ui.notes}</a>
       <a href="/.well-known/security.txt">security.txt</a>
-      <a href={rssPath(locale)}>{d.ui.rss}</a>
-      <a href={site.github} rel="noreferrer">GitHub</a>
-      {email && <a href={`mailto:${email}`}>{email}</a>}
     </nav>
   </div>
 </footer>

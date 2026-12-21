@@ -9,43 +9,15 @@ interface Props {
 
 const { locale } = Astro.props;
 const c = t(locale).contact;
-const email = site.contactEmailPublic ? site.contactEmail : '';
+const d = t(locale);
 ---
 
-<Base
-  title={c.title}
-  description={email ? c.descriptionEmail(email) : c.descriptionNoEmail}
-  locale={locale}
-  route="contact"
->
-  <p class="kicker">{email ? c.kickerEmail : c.kickerNoEmail}</p>
+<Base title={c.title} description={c.description} locale={locale} route="contact">
   <h1>{c.title}</h1>
-  <p class="lede">{email ? c.ledeEmail : c.ledeNoEmail}</p>
+  <p class="lede">{c.lede}</p>
   <ul class="contact-list">
-    {
-      email && (
-        <li>
-          <a href={`mailto:${email}`}>{email}</a>
-        </li>
-      )
-    }
-    <li>
-      <a href={site.github} rel="noreferrer">{c.github} ({site.githubHandle})</a>
-    </li>
-    {
-      site.reposPublic && (
-        <>
-          <li>
-            <a href={site.repo} rel="noreferrer">{c.repo}</a>
-          </li>
-          <li>
-            <a href={site.issues} rel="noreferrer">{c.issues}</a>
-          </li>
-        </>
-      )
-    }
-    <li>
-      <a href="/.well-known/security.txt">{c.security}</a>
-    </li>
+    <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li><a href={site.linkedin} rel="noopener noreferrer">{d.ui.linkedin}</a></li>
+    <li><a href={site.github} rel="noopener noreferrer">{d.ui.github}</a></li>
   </ul>
 </Base>

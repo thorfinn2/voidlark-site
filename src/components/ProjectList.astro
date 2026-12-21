@@ -1,39 +1,51 @@
 ---
-import { projects, site } from '../data/site';
+import { projects } from '../data/site';
 import { t, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
-  level: 2 | 3;
 }
 
-const { locale, level } = Astro.props;
+const { locale } = Astro.props;
 const d = t(locale);
-const Heading = level === 2 ? 'h2' : 'h3';
 ---
 
-<ul class="card-grid">
+<ul class="project-grid">
   {
-    projects.map((project) => (
-      <li>
-        <article class="card" aria-labelledby={`${project.slug}-title`}>
-          <p class="badge">{d.ui.status}</p>
-          <Heading id={`${project.slug}-title`}>
-            {site.reposPublic ? (
-              <a href={project.url} rel="noreferrer">
-                {project.slug}
-                <span class="sr-only">{d.ui.external}</span>
-              </a>
-            ) : (
-              project.slug
-            )}
-          </Heading>
-          <p>{d.projects[project.slug]}</p>
-          <p class="repo">
-            {site.reposPublic ? project.url.replace('https://', '') : d.ui.privateRepo}
-          </p>
-        </article>
-      </li>
-    ))
+    projects.map((project) => {
+      const item = d.projects[project.slug];
+      return (
+        <li>
+          <article class="project-card" aria-labelledby={`${project.slug}-title`}>
+            <h3 id={`${project.slug}-title`}>{item.name}</h3>
+            <p class="project-line">{item.line}</p>
+            <p>
+              <strong>{d.projectFields.context}.</strong> {item.context}
+            </p>
+            <p class="label">{d.projectFields.work}</p>
+            <ul class="work">
+              {item.work.map((step) => (
+                <li>{step}</li>
+              ))}
+            </ul>
+            <p class="label">{d.projectFields.stack}</p>
+            <p class="stack">{item.stack.join(' · ')}</p>
+            <p>
+              <strong>{d.projectFields.proof}.</strong> {item.proof}
+            </p>
+            <p class="repo">
+              {project.url ? (
+                <a href={project.url} rel="noopener noreferrer">
+                  {project.repo}
+                  <span class="sr-only">{d.ui.external}</span>
+                </a>
+              ) : (
+                d.projectFields.noRepo
+              )}
+            </p>
+          </article>
+        </li>
+      );
+    })
   }
 </ul>
