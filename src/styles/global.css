@@ -19,7 +19,7 @@
 }
 
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -434,6 +434,10 @@ h3 {
 }
 
 @media (max-width: 640px) {
+  html {
+    scroll-padding-top: 10rem;
+  }
+
   .nav a {
     padding: 0 0.35rem;
     font-size: 0.95rem;
