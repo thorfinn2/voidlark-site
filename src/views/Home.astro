@@ -1,12 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import Facts from '../components/Facts.astro';
 import SkillGrid from '../components/SkillGrid.astro';
 import ProjectList from '../components/ProjectList.astro';
-import PostList from '../components/PostList.astro';
-import { publishedPosts } from '../lib/posts';
+import DefenseLab from '../components/DefenseLab.astro';
 import { site } from '../data/site';
-import { routePath, t, type Locale } from '../i18n';
+import { t, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -15,37 +13,53 @@ interface Props {
 const { locale } = Astro.props;
 const d = t(locale);
 const h = d.home;
-const posts = await publishedPosts(locale);
 ---
 
 <Base title={h.title} description={h.description} locale={locale} route="home">
-  <p class="kicker">{h.kicker}</p>
-  <h1>Void Lark</h1>
-  <p class="lede">{h.lede}</p>
-  <Facts locale={locale} />
-  <div class="actions">
-    <a class="action primary" href={routePath(locale, 'projects')}>{h.actionProjects}</a>
-    <a class="action" href={routePath(locale, 'contact')}>{h.actionContact}</a>
-  </div>
+  <section class="hero" aria-labelledby="profil-titre">
+    <h1 id="profil-titre">{site.name}</h1>
+    <p class="title-line">{h.titleLine}</p>
+    <p class="lede">{h.lede}</p>
+    <p class="rhythm">{h.rhythm}</p>
+    <p class="location">{h.location}</p>
+    <p class="hero-links">
+      <a href={`mailto:${site.email}`}>{d.ui.email}</a>
+      <a href={site.linkedin} rel="noopener noreferrer">{d.ui.linkedin}</a>
+      <a href={site.github} rel="noopener noreferrer">{d.ui.github}</a>
+      <a href={site.cv}>{d.ui.cv}</a>
+    </p>
+  </section>
 
-  <section aria-labelledby="competences-titre">
+  <section id="competences" aria-labelledby="competences-titre">
     <h2 id="competences-titre">{h.skillsTitle}</h2>
-    <p class="section-lead">{h.skillsLead}</p>
     <SkillGrid locale={locale} />
   </section>
 
-  <section aria-labelledby="projets-titre">
-    <h2 id="projets-titre">{h.projectsTitle}</h2>
-    <p class="section-lead">
-      {site.reposPublic ? h.projectsLeadPublic : h.projectsLeadPrivate}
-    </p>
-    <ProjectList locale={locale} level={3} />
+  <section id="parcours" aria-labelledby="parcours-titre">
+    <h2 id="parcours-titre">{h.pathTitle}</h2>
+    <div class="path">
+      <h3>{d.experience.jobTitle}</h3>
+      <p class="meta">{d.experience.jobPlace} · {d.experience.jobPeriod}</p>
+      <ul>
+        {d.experience.jobBullets.map((item) => <li>{item}</li>)}
+      </ul>
+      <ul class="school">
+        {
+          d.experience.school.map((item) => (
+            <li>
+              <strong>{item.title}</strong>
+              <span>{item.detail}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </section>
 
-  <section aria-labelledby="blog-titre">
-    <h2 id="blog-titre">{h.blogTitle}</h2>
-    <p class="section-lead">{h.blogLead}</p>
-    <PostList posts={posts} heading="h3" locale={locale} />
-    <p><a href={routePath(locale, 'blog')}>{h.allNotes}</a></p>
+  <section id="projets" aria-labelledby="projets-titre">
+    <h2 id="projets-titre">{h.projectsTitle}</h2>
+    <ProjectList locale={locale} />
   </section>
+
+  <DefenseLab locale={locale} />
 </Base>

@@ -5,145 +5,195 @@ export const en: Dict = {
     skip: 'Skip to content',
     mainNav: 'Main',
     langLabel: 'Language',
-    nav: { home: 'Home', projects: 'Projects', blog: 'Blog', contact: 'Contact' },
-    footerNote: 'Static site, with no trackers and no forms.',
+    nav: {
+      skills: 'Skills',
+      path: 'Background',
+      projects: 'Projects',
+      contact: 'Contact',
+    },
     footerNav: 'Footer',
     notices: 'Legal notice',
-    rss: 'RSS feed',
-    factsLabel: 'At a glance',
     external: ' (external site)',
-    status: 'In progress',
-    privateRepo: 'Private repository for now.',
-    rssTitle: 'notes',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    email: 'Email',
+    cv: 'Download the CV (PDF)',
+    updated: 'Updated on',
   },
-  facts: [
-    'BTS CIEL (French 2-year degree in networks and cybersecurity)',
-    'Bachelor in Cybersecurity and Networks (in progress)',
-    'CCNA in progress',
-    'Seeking a work-study apprenticeship (alternance)',
-  ],
+  home: {
+    title: 'Natan Viardot · Bachelor 3 Cybersecurity & Networks',
+    description:
+      'Natan Viardot, third-year Bachelor in Cybersecurity and Networks at Ingetis Paris. Seeking a work-study placement or an internship of at least 80 days. CCNA 200-301 in preparation.',
+    titleLine: 'Bachelor 3 Cybersecurity & Networks — seeking a work-study placement / internship ≥ 80 days',
+    lede: 'After a BTS CIEL, IT support experience at IADS Paris, as Technology Support Officer, from 2024 to 2026.',
+    rhythm: 'Work-study schedule of 3 weeks in a company and 1 week at school, at Ingetis Paris.',
+    location: 'Île-de-France · open to mobility in France',
+    skillsTitle: 'Technical skills',
+    pathTitle: 'Experience & education',
+    projectsTitle: 'The 4 projects',
+    defensesTitle: 'Test my defenses',
+    defensesLead:
+      'Teaching simulation based on the real rules of the public repositories. No request is sent to a real system.',
+    contactTitle: 'Contact',
+    contactLead: 'Email, LinkedIn, GitHub and CV.',
+  },
   skills: [
     {
       title: 'Networks',
-      text: 'IPv4 and IPv6 addressing, VLANs, switching and routing on lab topologies. I can read an addressing plan and justify a mask.',
+      text: 'TCP/IP, VLAN, routing, firewall and VPN. CCNA 200-301 in preparation.',
+      techs: 'TCP/IP, VLAN, routing, firewall, VPN',
     },
     {
-      title: 'CCNA',
-      text: 'The certification is in progress, not passed. I practice subnetting, VLSM, switching, routing and the network-security topics on the exam outline.',
+      title: 'Systems',
+      text: 'Windows Server, Active Directory, Linux, SSH and Tailscale.',
+      techs: 'Windows Server, Active Directory, Linux, SSH, Tailscale',
     },
     {
-      title: 'Linux',
-      text: 'Shell, permissions, SSH and systemd. The hardening I document (SSH, ufw, updates) is reversible and versioned in the homelab repository.',
-    },
-    {
-      title: 'Cloud',
-      text: 'Virtual networking, identities, encryption and automatic remediation, described in Terraform in the cloudlab and checked with Checkov.',
-    },
-    {
-      title: 'Security',
-      text: 'Least privilege, secrets kept out of the repository, logging, SSRF controls, and disclosure through security.txt. I want a work-study placement to practice this within a team.',
+      title: 'Security & automation',
+      text: 'Hardening, EDR, monitoring and automation.',
+      techs: 'Hardening, EDR, Zabbix, Ansible, Terraform, Python, Bash, SQL',
     },
   ],
+  experience: {
+    jobTitle: 'Technology Support Officer',
+    jobPlace: 'IADS Paris',
+    jobPeriod: '2024–2026',
+    jobBullets: [
+      'Hardening of Windows and Linux systems',
+      'Deployment and monitoring of EDR solutions',
+      'Active Directory administration, firewall configuration and VLAN segmentation',
+      'Automation of administration tasks in Python and SQL',
+    ],
+    school: [
+      {
+        title: 'Bachelor 3 Cybersecurity & Networks',
+        detail: 'Ingetis Paris, RNCP level 6, in progress',
+      },
+      {
+        title: 'BTS CIEL',
+        detail: 'Degree completed',
+      },
+      {
+        title: 'CCNA 200-301 in preparation',
+        detail: 'Preparation in progress',
+      },
+    ],
+  },
   projects: {
-    'voidlark-cloudlab':
-      'A default-secure AWS network, described in Terraform and applied on LocalStack with no AWS account: VPC, stateless NACLs whose rule order is justified, encrypted buckets, flow logs. A Lambda closes world-open SSH or a public bucket. Checked with Checkov and tests. Limit: the emulator answers APIs; it does not filter packets.',
-    'voidlark-secapi':
-      'A FastAPI toolbox of passive network tools: subnets, VLSM, DNS, TLS certificates, HTTP security-header grades. The core is the SSRF guard: obfuscated addresses rejected, private and cloud-metadata ranges blocked, pinned resolution. 100 tests, 83% coverage, CI and CodeQL. Local demo only; this repository does not deploy a public service.',
-    'voidlark-homelab':
-      'A homelab managed as code: a least-privilege Tailscale policy tested in CI, reversible Linux hardening with Ansible, Datadog monitoring and a threat model. The repository deploys nothing and stores no secrets.',
+    homelab: {
+      name: 'Homelab',
+      line: 'An administration network described as code.',
+      context: 'It must be clear who can reach which machine, and Linux must be hardened without losing access.',
+      work: [
+        'Write a default-deny Tailscale policy, tested in CI.',
+        'Describe reversible Linux hardening with Ansible.',
+        'Document Datadog monitoring and a threat model.',
+      ],
+      stack: ['Tailscale', 'Ansible', 'Datadog', 'Python'],
+      proof: 'Public repository, GitHub CI green.',
+    },
+    cloudlab: {
+      name: 'Cloudlab',
+      line: 'A default-secure AWS network, with no AWS account.',
+      context: 'SSH opened to the Internet, or a public bucket, must be closable.',
+      work: [
+        'Describe the VPC, subnets and NACLs in Terraform.',
+        'Encrypt the buckets and record flow logs.',
+        'Have a Lambda close world-open SSH or a public bucket.',
+      ],
+      stack: ['Terraform', 'LocalStack', 'Checkov', 'Python'],
+      proof: 'AWS environment simulated with LocalStack, policies checked with Checkov and automated tests in CI.',
+    },
+    secapi: {
+      name: 'SecAPI',
+      line: 'An API of passive network tools, with an SSRF guard.',
+      context: 'A tool that queries a URL must not reach an internal address.',
+      work: [
+        'Expose VLSM calculation, DNS, TLS certificates and HTTP headers.',
+        'Refuse a non-public target before any connection.',
+        'Cover the code with tests, CI and CodeQL.',
+      ],
+      stack: ['Python', 'FastAPI', 'CodeQL'],
+      proof: '100 automated tests, 83% coverage, CI and CodeQL green.',
+    },
+    badge: {
+      name: 'IoT badge reader',
+      line: 'An IoT badge reader with a Raspberry Pi and a SQL database.',
+      context: 'Read a badge and keep the event.',
+      work: [
+        'Design the reader on a Raspberry Pi.',
+        'Handle the SQL schema and the logging of badge events.',
+      ],
+      stack: ['Raspberry Pi', 'SQL'],
+      proof: 'BTS CIEL project (private repository) — reader design on Raspberry Pi, SQL schema and logging of badge events.',
+    },
   },
-  home: {
-    title: 'Void Lark · Networks and security',
-    description:
-      'Portfolio and lab notes by Void Lark: BTS CIEL, Bachelor in Cybersecurity and Networks (in progress) and CCNA in progress. Seeking a work-study apprenticeship (alternance).',
-    kicker: 'Portfolio · networks and security',
-    lede: 'I build labs I can defend out loud: what I set up, why, and what the test does not prove. I hold a BTS CIEL (a French 2-year degree in networks and cybersecurity), I am studying for a Bachelor in Cybersecurity and Networks, and I am preparing the CCNA (not passed yet). I am looking for a work-study apprenticeship (alternance) in networking, Linux, cloud or operational security.',
-    actionProjects: 'View projects',
-    actionContact: 'Contact',
-    skillsTitle: 'Skills',
-    skillsLead: 'What I practice in the lab. The CCNA is not passed yet.',
-    projectsTitle: 'Projects',
-    projectsLeadPublic: 'Three open labs, all in progress.',
-    projectsLeadPrivate:
-      'Three labs in progress. The GitHub repositories are private for now: the cards describe them without links.',
-    blogTitle: 'Blog',
-    blogLead: 'Lab notes, to retain a method and be able to repeat it.',
-    allNotes: 'All notes',
-  },
-  projectsPage: {
-    title: 'Projects',
-    description:
-      'Void Lark labs: cloudlab, secapi and homelab. Cloud, application security and networking work.',
-    kickerPublic: 'Open labs',
-    kickerPrivate: 'Labs in progress',
-    ledePublic: 'Each card links to its GitHub repository.',
-    ledePrivate:
-      'The GitHub repositories are private for now: the cards describe the labs without links.',
-    ledeCommon:
-      'The “In progress” badge means the content may still change. Each lab also states what its tests do not prove.',
-  },
-  contact: {
-    title: 'Contact',
-    descriptionEmail: (email: string) => `Contact Void Lark at ${email}, or through GitHub.`,
-    descriptionNoEmail:
-      'Contact Void Lark through GitHub.',
-    kickerEmail: 'Two channels',
-    kickerNoEmail: 'One public channel',
-    ledeEmail:
-      'For a work-study placement or a question about a note, write to the professional address on this domain, or use GitHub. For a security report, follow security.txt.',
-    ledeNoEmail:
-      'For a work-study placement, a question about a note or a report, the public channel is GitHub.',
-    github: 'GitHub profile',
-    repo: 'Source repository of this site',
-    issues: 'Repository issues',
-    security: 'security.txt',
+  projectFields: {
+    context: 'Context',
+    work: 'Work',
+    stack: 'Stack',
+    proof: 'Evidence',
   },
   legal: {
     title: 'Legal notice',
-    description:
-      'Notices for the Void Lark site: GitHub Pages hosting, no trackers, and contact channels.',
-    kicker: 'Site',
-    intro: (handle: string) =>
-      `This site is published under the name <strong>Void Lark</strong>. The associated GitHub account is ${handle}.`,
+    description: 'Notices for Natan Viardot’s site: GitHub Pages hosting, data and contact.',
+    intro: 'This site presents the background and projects of Natan Viardot. It is served on voidlark.me.',
     hostingH: 'Hosting',
-    hostingP: 'The pages are static and served by GitHub Pages.',
-    repoPublic: (repo: string) => `The source repository is ${repo}.`,
-    repoPrivate: 'The source repository is private for now.',
-    dataH: 'Data and analytics',
+    hostingP: 'The pages are static and served by GitHub Pages. The source repository is',
+    dataH: 'Data',
     dataP:
-      'No account, no form, no cookie set by the site, no tracker. Any access log belongs to the host, not to a tool added to these pages. A single small script (<code>lang.js</code>) remembers your language choice in your browser (local storage) and, on a first visit to the home page, picks the language from your browser settings. It contacts no server and sends nothing.',
-    contactH: 'Contact and security',
-    contactP: (contact: string, security: string, email: string) =>
-      `Contact goes through the ${contact} page${email ? ` and the professional address ${email}` : ''}. A security report follows ${security} (GitHub profile): please include no unnecessary personal data in the message.`,
-    contentH: 'Content',
-    contentP: (domain: string, hasEmail: boolean) =>
-      `The notes are learning exercises, written in French and translated into English and Chinese. They may contain mistakes and are not professional advice. The ${domain} domain serves the site${hasEmail ? ' and, where set up, a professional mailbox on the same domain' : ''}.`,
+      'No account, no form, no cookie set by the site, no tracker. One local script runs the teaching simulation. Any access log belongs to the host.',
+    contactH: 'Contact',
+    contactP: 'Public contact goes through email, LinkedIn, GitHub and the CV.',
   },
-  blog: {
-    title: 'Blog',
-    description:
-      'Void Lark lab notes on networking, CCNA, Linux and security.',
-    kicker: 'Lab',
-    lede: 'Lab notes written in French, then translated into English and Chinese, as coursework and labs go along. A template is marked by a banner at the top of the article: the method is worked through, the text is meant to be reused.',
-    empty: 'No notes published yet.',
-  },
-  post: {
-    kicker: 'Note',
-    published: 'Published on',
-    topics: 'Topics',
-    templateNote:
-      'Template note. The method below is a worked example, meant to be copied and adapted. It is not an official exam question.',
-    pager: 'More notes',
-    older: 'Older: ',
-    newer: 'Newer: ',
-    all: 'All notes',
-  },
-  rss: {
-    description: 'Lab notes: networking, CCNA, Linux and security.',
+  defenses: {
+    run: 'Run the simulation',
+    idle: 'Choose a scenario, then run the simulation.',
+    scenarios: [
+      {
+        id: 'ssrf',
+        tab: 'SSRF',
+        title: 'SSRF request to 169.254.169.254',
+        action: 'Simulate a request to the metadata address.',
+        result: 'Request stopped before any outbound connection. SecAPI returns ssrf_blocked.',
+        excerptLabel: 'Excerpt from app/security/ssrf.py',
+        excerpt:
+          'if is_blocked_ip(ip):\n    raise AppError("ssrf_blocked", "Adresse non publique refusée.", 400)',
+        repo: 'https://github.com/thorfinn2/voidlark-secapi',
+        repoLabel: 'voidlark-secapi',
+        nodes: ['Visitor', 'SSRF check', '169.254.169.254'],
+      },
+      {
+        id: 'ssh',
+        tab: 'SSH',
+        title: 'Unauthorized SSH connection',
+        action: 'Simulate SSH from a host outside group:admin and tag:admin.',
+        result: 'Default deny. The Tailscale policy allows SSH only from the expected sources, to vl-admin.',
+        excerptLabel: 'Excerpt from policy/tailscale/policy.hujson',
+        excerpt:
+          '"src": "tag:linux",\n"deny": ["root", "vl-admin"]',
+        repo: 'https://github.com/thorfinn2/voidlark-homelab',
+        repoLabel: 'voidlark-homelab',
+        nodes: ['Unauthorized host', 'Tailscale ACL', 'tag:linux'],
+      },
+      {
+        id: 'cloud',
+        tab: 'Cloud',
+        title: 'Public S3 bucket or exposed SSH',
+        action: 'Simulate drift: a public bucket or SSH opened to the Internet.',
+        result: 'The remediation Lambda closes the exposure. Checkov checks the Terraform in CI.',
+        excerptLabel: 'Excerpt from lambda/remediation/handler.py',
+        excerpt:
+          'if rule_exposes_ssh(permission):\n    revoked_ingress += _revoke_permission(...)',
+        repo: 'https://github.com/thorfinn2/voidlark-cloudlab',
+        repoLabel: 'voidlark-cloudlab',
+        nodes: ['Drift', 'Checkov + Lambda', 'Exposure closed'],
+      },
+    ],
   },
   notFound: {
     title: 'Page not found',
-    description: 'This address does not match any page of the Void Lark site.',
+    description: 'This address does not match any page of Natan Viardot’s site.',
     lede: 'This address leads nowhere on the site.',
     back: 'Back to the home page',
   },

@@ -14,6 +14,7 @@ export const externalLinks = {
           .split(/\s+/)
           .filter(Boolean),
       );
+      rel.add('noopener');
       rel.add('noreferrer');
       ctx.setProperty(node, 'rel', [...rel].join(' '));
       ctx.setProperty(node, 'referrerPolicy', 'no-referrer');
