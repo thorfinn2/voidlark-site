@@ -9,14 +9,13 @@ Le site est statique, en français par défaut, avec une version anglaise. Il es
 - Identité : Natan Viardot, Bachelor Cybersécurité & Réseaux, 3e année, Ingetis Paris, RNCP niveau 6, après un BTS CIEL.
 - Expérience : IADS Paris, Technology Support Officer, 2024–2026.
 - Certification : CCNA 200-301 en préparation.
-- Contact public : `natan.viardot@gmail.com`, [LinkedIn](https://www.linkedin.com/in/natan-viardot-742295147), [GitHub](https://github.com/thorfinn2).
+- Contact public : `natan.viardot@gmail.com`, [LinkedIn](https://www.linkedin.com/in/natan-viardot-742295147), [GitHub](https://github.com/thorfinn2), CV PDF.
 - Projets : homelab, cloudlab, secapi, lecteur de badge IoT.
 
 ## Stack
 
 - [Astro](https://astro.build/) 7, génération statique.
 - Aucun script côté navigateur.
-- Notes en Markdown.
 - GitHub Actions construit et publie le site.
 
 ## Développement

@@ -171,8 +171,14 @@ h3 {
   color: var(--muted);
 }
 
-.rhythm {
+.rhythm,
+.location {
   margin-top: 0.7rem;
+}
+
+.location {
+  font-weight: 700;
+  color: var(--text);
 }
 
 .hero-links {
@@ -433,7 +439,75 @@ h3 {
   font-weight: 700;
 }
 
+.defense-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+}
+
+.defense-tabs button,
+.defense-run {
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.defense-tabs button[aria-selected='true'] {
+  border-color: var(--link);
+  color: var(--link);
+  font-weight: 700;
+}
+
+.defense-panel {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.defense-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.8rem 0;
+}
+
+.defense-svg rect {
+  fill: #ffffff;
+  stroke: #1a365d;
+}
+
+.defense-svg path {
+  stroke: #1a365d;
+  stroke-width: 2;
+}
+
+.defense-svg text {
+  fill: #111111;
+  font-size: 14px;
+}
+
+.defense-panel.is-blocked .defense-svg rect:nth-of-type(2) {
+  fill: #eef3f8;
+}
+
+.defense-result {
+  margin-top: 0.8rem;
+  font-weight: 700;
+}
+
+.defense-panel pre {
+  overflow-x: auto;
+  background: #f3f3f3;
+  padding: 0.8rem;
+}
+
 @media (max-width: 640px) {
+  .defense-svg text {
+    font-size: 18px;
+  }
   html {
     scroll-padding-top: 10rem;
   }

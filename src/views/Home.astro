@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SkillGrid from '../components/SkillGrid.astro';
 import ProjectList from '../components/ProjectList.astro';
+import DefenseLab from '../components/DefenseLab.astro';
 import { site } from '../data/site';
 import { t, type Locale } from '../i18n';
 
@@ -20,10 +21,12 @@ const h = d.home;
     <p class="title-line">{h.titleLine}</p>
     <p class="lede">{h.lede}</p>
     <p class="rhythm">{h.rhythm}</p>
+    <p class="location">{h.location}</p>
     <p class="hero-links">
       <a href={`mailto:${site.email}`}>{d.ui.email}</a>
       <a href={site.linkedin} rel="noopener noreferrer">{d.ui.linkedin}</a>
       <a href={site.github} rel="noopener noreferrer">{d.ui.github}</a>
+      <a href={site.cv}>{d.ui.cv}</a>
     </p>
   </section>
 
@@ -35,6 +38,8 @@ const h = d.home;
   <section id="parcours" aria-labelledby="parcours-titre">
     <h2 id="parcours-titre">{h.pathTitle}</h2>
     <div class="path">
+      <h3>{d.experience.jobTitle}</h3>
+      <p class="meta">{d.experience.jobPlace} · {d.experience.jobPeriod}</p>
       <ul>
         {d.experience.jobBullets.map((item) => <li>{item}</li>)}
       </ul>
@@ -55,4 +60,6 @@ const h = d.home;
     <h2 id="projets-titre">{h.projectsTitle}</h2>
     <ProjectList locale={locale} />
   </section>
+
+  <DefenseLab locale={locale} />
 </Base>

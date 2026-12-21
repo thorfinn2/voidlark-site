@@ -8,7 +8,6 @@ import {
   htmlLang,
   ogLocale,
   routePath,
-  rssPath,
   t,
   type Locale,
   type RouteKey,
@@ -20,7 +19,6 @@ interface Props {
   description: string;
   locale?: Locale;
   route: RouteKey;
-  paths?: Record<Locale, string>;
   ogType?: 'website' | 'article';
   published?: Date;
   noindex?: boolean;
@@ -31,7 +29,6 @@ const {
   description,
   locale = 'fr',
   route,
-  paths,
   ogType = 'website',
   published,
   noindex = false,
@@ -42,13 +39,12 @@ const canonical = new URL(Astro.url.pathname, origin);
 const documentTitle = title.includes(site.name) ? title : `${title} · ${site.name}`;
 const translated = route !== 'notfound';
 const pageKey = switchTarget(route);
-const hrefFor = (code: Locale) =>
-  route === 'post' && paths ? paths[code] : routePath(code, pageKey);
+const hrefFor = (code: Locale) => routePath(code, pageKey);
 const csp = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
-  "script-src 'none'",
+  "script-src 'self'",
   "style-src 'self'",
   "img-src 'self'",
   "font-src 'none'",
@@ -81,12 +77,6 @@ const csp = [
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="me" href={site.github} />
     <link rel="me" href={site.linkedin} />
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={`${site.name} — ${t(locale).ui.rss}`}
-      href={rssPath(locale)}
-    />
     {
       translated && (
         <>
@@ -120,7 +110,7 @@ const csp = [
   </head>
   <body>
     <a class="skip" href="#contenu">{t(locale).ui.skip}</a>
-    <Header locale={locale} route={route} paths={paths} />
+    <Header locale={locale} route={route} />
     <main id="contenu">
       <div class="wrap page">
         <slot />

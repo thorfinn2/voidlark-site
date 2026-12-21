@@ -21,13 +21,10 @@ export function t(locale: Locale): Dict {
 
 export const routes = {
   home: { fr: '/', en: '/' },
-  projects: { fr: '/projets/', en: '/projects/' },
-  contact: { fr: '/contact/', en: '/contact/' },
   legal: { fr: '/mentions/', en: '/legal/' },
-  blog: { fr: '/blog/', en: '/blog/' },
 } as const;
 
-export type RouteKey = keyof typeof routes | 'post' | 'notfound';
+export type RouteKey = keyof typeof routes | 'notfound';
 
 export function routePath(locale: Locale, key: keyof typeof routes): string {
   const path = routes[key][locale];
@@ -35,18 +32,7 @@ export function routePath(locale: Locale, key: keyof typeof routes): string {
   return `/${locale}${path}`;
 }
 
-export function postPath(locale: Locale, slug: string): string {
-  return locale === defaultLocale ? `/blog/${slug}/` : `/${locale}/blog/${slug}/`;
-}
-
-export function rssPath(locale: Locale): string {
-  return locale === defaultLocale ? '/rss.xml' : `/${locale}/rss.xml`;
-}
-
-export const rssLanguage: Record<Locale, string> = { fr: 'fr-FR', en: 'en' };
-
 export function switchTarget(key: RouteKey): keyof typeof routes {
-  if (key === 'post') return 'blog';
   if (key === 'notfound') return 'home';
   return key;
 }

@@ -8,6 +8,7 @@ export const site = {
   github: 'https://github.com/thorfinn2',
   githubHandle: 'thorfinn2',
   repo: 'https://github.com/thorfinn2/voidlark-site',
+  cv: '/cv-natan-viardot.pdf',
   year: 2026,
   updated: '2026-12-21',
   updatedLabel: { fr: '21 décembre 2026', en: '21 December 2026' },

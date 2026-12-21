@@ -11,12 +11,11 @@ export const fr = {
     },
     footerNav: 'Pied de page',
     notices: 'Mentions',
-    notes: 'Notes',
-    rss: 'Flux RSS',
     external: ' (site externe)',
     github: 'GitHub',
     linkedin: 'LinkedIn',
     email: 'Email',
+    cv: 'Télécharger le CV (PDF)',
     updated: 'Mis à jour le',
   },
   home: {
@@ -26,36 +25,42 @@ export const fr = {
     titleLine: 'Bachelor 3 Cybersécurité & Réseaux — recherche alternance / stage ≥ 80 jours',
     lede: 'Après un BTS CIEL, expérience de support IT chez IADS Paris, comme Technology Support Officer, de 2024 à 2026.',
     rhythm: 'Alternance au rythme de 3 semaines en entreprise et 1 semaine à l’école, à Ingetis Paris.',
+    location: 'Île-de-France · mobilité France',
     skillsTitle: 'Compétences techniques',
     pathTitle: 'Expérience & Formation',
     projectsTitle: 'Les 4 projets',
+    defensesTitle: 'Tester mes défenses',
+    defensesLead:
+      'Simulation pédagogique, basée sur les règles réelles des dépôts publics. Aucune requête n’est envoyée vers un système réel.',
     contactTitle: 'Contact',
-    contactLead: 'Email, LinkedIn et GitHub. Aucun numéro de téléphone n’est publié.',
+    contactLead: 'Email, LinkedIn, GitHub et CV.',
   },
   skills: [
     {
       title: 'Réseaux',
-      text: 'CCNA 200-301 en préparation. Adressage IPv4, subnetting et VLSM, travaillés dans les notes de labo.',
-      techs: 'IPv4, VLSM, subnetting',
+      text: 'TCP/IP, VLAN, routage, pare-feu et VPN. CCNA 200-301 en préparation.',
+      techs: 'TCP/IP, VLAN, routage, pare-feu, VPN',
     },
     {
       title: 'Systèmes',
-      text: 'Linux, SSH et durcissement réversible décrits dans le homelab. Accès distant Tailscale en moindre privilège.',
-      techs: 'Linux, SSH, Ansible, Tailscale',
+      text: 'Windows Server, Active Directory, Linux, SSH et Tailscale.',
+      techs: 'Windows Server, Active Directory, Linux, SSH, Tailscale',
     },
     {
       title: 'Sécurité & Automatisation',
-      text: 'Contrôle des requêtes sortantes contre le SSRF, infrastructure décrite en Terraform, contrôles Checkov et CI.',
-      techs: 'Python, FastAPI, Terraform, Checkov',
+      text: 'Durcissement, EDR, supervision et automatisation.',
+      techs: 'Durcissement, EDR, Zabbix, Ansible, Terraform, Python, Bash, SQL',
     },
   ],
   experience: {
-    jobTitle: 'IADS Paris',
+    jobTitle: 'Technology Support Officer',
+    jobPlace: 'IADS Paris',
     jobPeriod: '2024–2026',
     jobBullets: [
-      'Technology Support Officer',
-      'IADS Paris',
-      '2024–2026',
+      'Durcissement des systèmes Windows et Linux',
+      'Déploiement et suivi de solutions EDR',
+      'Administration Active Directory, configuration pare-feu et segmentation VLAN',
+      'Automatisation de tâches d’administration en Python et SQL',
     ],
     school: [
       {
@@ -95,7 +100,7 @@ export const fr = {
         'Faire refermer par une Lambda un SSH ouvert ou un bucket public.',
       ],
       stack: ['Terraform', 'LocalStack', 'Checkov', 'Python'],
-      proof: 'Dépôt public, CI GitHub au vert. LocalStack ne filtre aucun paquet.',
+      proof: 'Environnement AWS simulé sous LocalStack, politiques vérifiées par Checkov et tests automatisés en CI.',
     },
     secapi: {
       name: 'SecAPI',
@@ -107,18 +112,18 @@ export const fr = {
         'Couvrir le code par des tests, la CI et CodeQL.',
       ],
       stack: ['Python', 'FastAPI', 'CodeQL'],
-      proof: 'Dépôt public, CI et CodeQL au vert. Le README indique 100 tests et 83 % de couverture.',
+      proof: '100 tests automatisés, 83 % de couverture, CI et CodeQL au vert.',
     },
     badge: {
       name: 'Lecteur de badge IoT',
       line: 'Badgeuse IoT avec un Raspberry Pi et une base SQL.',
       context: 'Lire un badge et conserver le passage.',
       work: [
-        'Construire le lecteur sur Raspberry Pi.',
-        'Enregistrer les passages dans une base SQL.',
+        'Concevoir le lecteur sur Raspberry Pi.',
+        'Gérer le schéma SQL et la journalisation des passages.',
       ],
       stack: ['Raspberry Pi', 'SQL'],
-      proof: 'Projet présenté comme terminé. Aucun dépôt GitHub public trouvé.',
+      proof: 'Projet BTS CIEL (dépôt privé) — conception du lecteur sur Raspberry Pi, schéma SQL et journalisation des passages.',
     },
   },
   projectFields: {
@@ -126,17 +131,6 @@ export const fr = {
     work: 'Réalisation',
     stack: 'Stack',
     proof: 'Preuve',
-    noRepo: 'Pas de dépôt GitHub public',
-  },
-  projectsPage: {
-    title: 'Projets',
-    description: 'Les quatre projets de Natan Viardot : homelab, cloudlab, secapi et lecteur de badge IoT.',
-    lede: 'Même fiche pour chaque projet : ce qu’il fait, le contexte, la réalisation, la stack et la preuve.',
-  },
-  contact: {
-    title: 'Contact',
-    description: 'Contacter Natan Viardot par email, LinkedIn ou GitHub.',
-    lede: 'Email, LinkedIn et GitHub. Aucun numéro de téléphone n’est publié.',
   },
   legal: {
     title: 'Mentions',
@@ -146,38 +140,60 @@ export const fr = {
     hostingP: 'Les pages sont statiques et servies par GitHub Pages. Le dépôt source est',
     dataH: 'Données',
     dataP:
-      'Pas de compte, pas de formulaire, pas de cookie déposé par le site, pas de pisteur, pas de script. Le journal d’accès éventuel est celui de l’hébergeur.',
+      'Pas de compte, pas de formulaire, pas de cookie déposé par le site, pas de pisteur. Un seul script local anime la simulation pédagogique. Le journal d’accès éventuel est celui de l’hébergeur.',
     contactH: 'Contact',
-    contactP: 'Le contact public passe par l’email, LinkedIn et GitHub. Aucun téléphone n’est publié.',
-    contentH: 'Contenu',
-    contentP:
-      'Les notes sont des travaux d’apprentissage. Elles peuvent contenir des erreurs et ne sont pas un conseil professionnel.',
+    contactP: 'Le contact public passe par l’email, LinkedIn, GitHub et le CV.',
   },
-  blog: {
-    title: 'Notes',
-    description: 'Notes de labo de Natan Viardot : VLSM pour le CCNA 200-301, et accès SSH d’une VM Linux.',
-    lede: 'Deux notes courtes. Un bandeau signale un modèle à reprendre, pas un sujet d’examen officiel.',
-    empty: 'Aucune note publiée pour l’instant.',
-  },
-  post: {
-    published: 'Publié le',
-    topics: 'Sujets',
-    templateNote:
-      'Modèle de note. La méthode ci-dessous est un exemple travaillé, prévu pour être recopié et adapté. Ce n’est pas un sujet d’examen officiel.',
-    pager: 'Autres notes',
-    older: 'Plus ancienne : ',
-    newer: 'Plus récente : ',
-    all: 'Toutes les notes',
-  },
-  rss: {
-    description: 'Notes de labo de Natan Viardot.',
+  defenses: {
+    run: 'Lancer la simulation',
+    idle: 'Choisissez un scénario, puis lancez la simulation.',
+    scenarios: [
+      {
+        id: 'ssrf',
+        tab: 'SSRF',
+        title: 'Requête SSRF vers 169.254.169.254',
+        action: 'Simuler une requête vers l’adresse de métadonnées.',
+        result: 'Requête interceptée avant toute connexion sortante. SecAPI répond ssrf_blocked.',
+        excerptLabel: 'Extrait de app/security/ssrf.py',
+        excerpt:
+          'if is_blocked_ip(ip):\n    raise AppError("ssrf_blocked", "Adresse non publique refusée.", 400)',
+        repo: 'https://github.com/thorfinn2/voidlark-secapi',
+        repoLabel: 'voidlark-secapi',
+        nodes: ['Visiteur', 'Contrôle SSRF', '169.254.169.254'],
+      },
+      {
+        id: 'ssh',
+        tab: 'SSH',
+        title: 'Connexion SSH non autorisée',
+        action: 'Simuler un SSH depuis un poste hors group:admin et tag:admin.',
+        result: 'Refus par défaut. La politique Tailscale n’autorise le SSH que depuis les sources prévues, vers vl-admin.',
+        excerptLabel: 'Extrait de policy/tailscale/policy.hujson',
+        excerpt:
+          '"src": "tag:linux",\n"deny": ["root", "vl-admin"]',
+        repo: 'https://github.com/thorfinn2/voidlark-homelab',
+        repoLabel: 'voidlark-homelab',
+        nodes: ['Poste non autorisé', 'ACL Tailscale', 'tag:linux'],
+      },
+      {
+        id: 'cloud',
+        tab: 'Cloud',
+        title: 'Bucket S3 ouvert ou SSH exposé',
+        action: 'Simuler une dérive : bucket public ou SSH ouvert à Internet.',
+        result: 'La Lambda de remédiation referme l’exposition. Checkov contrôle le Terraform en CI.',
+        excerptLabel: 'Extrait de lambda/remediation/handler.py',
+        excerpt:
+          'if rule_exposes_ssh(permission):\n    revoked_ingress += _revoke_permission(...)',
+        repo: 'https://github.com/thorfinn2/voidlark-cloudlab',
+        repoLabel: 'voidlark-cloudlab',
+        nodes: ['Dérive', 'Checkov + Lambda', 'Exposition refermée'],
+      },
+    ],
   },
   notFound: {
     title: 'Page introuvable',
     description: 'Cette adresse ne correspond à aucune page du site de Natan Viardot.',
     lede: 'Cette adresse ne mène nulle part sur le site.',
     back: 'Retour à l’accueil',
-    english: 'Page not found. Back to the home page.',
   },
 };
 

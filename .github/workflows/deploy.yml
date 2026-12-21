@@ -38,6 +38,9 @@ jobs:
       - name: Install Chrome
         run: npx playwright install --with-deps chrome
 
+      - name: Install PDF tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
       - name: Build
         run: npm run build
 

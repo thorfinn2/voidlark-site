@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -32,16 +33,20 @@ const required = [
   'Technology Support Officer',
   'CCNA 200-301 en préparation',
   '80 jours',
+  'Île-de-France',
   'natan.viardot@gmail.com',
   'https://www.linkedin.com/in/natan-viardot-742295147',
   'https://github.com/thorfinn2',
   'https://github.com/thorfinn2/voidlark-homelab',
   'https://github.com/thorfinn2/voidlark-cloudlab',
   'https://github.com/thorfinn2/voidlark-secapi',
+  '/cv-natan-viardot.pdf',
+  'Télécharger le CV (PDF)',
   'Lecteur de badge IoT',
   'Bachelor 3 Cybersécurité &amp; Réseaux',
   'Compétences techniques',
   'Expérience &amp; Formation',
+  'Durcissement des systèmes Windows et Linux',
   'Mis à jour le',
 ];
 
@@ -60,6 +65,9 @@ const forbidden = [
   /0[1-9](?:[\s.-]?\d{2}){4}/,
   /téléphone\s*:/i,
   /telephone\s*:/i,
+  /Aucun numéro de téléphone/i,
+  /Modèle de note/i,
+  /Flux RSS/i,
 ];
 
 const cname = read(path.join(dist, 'CNAME')).trim();
@@ -67,7 +75,16 @@ if (cname !== 'voidlark.me') fail(`CNAME inattendu : ${JSON.stringify(cname)}`);
 
 if (!fs.existsSync(path.join(dist, 'favicon.ico'))) fail('favicon.ico absent');
 if (!fs.existsSync(path.join(dist, 'favicon.svg'))) fail('favicon.svg absent');
+if (!fs.existsSync(path.join(dist, 'cv-natan-viardot.pdf'))) fail('CV PDF absent');
 if (fs.existsSync(path.join(dist, 'lang.js'))) fail('lang.js ne doit plus être publié');
+if (!fs.existsSync(path.join(dist, 'defenses.js'))) fail('defenses.js absent');
+const defensesJs = read(path.join(dist, 'defenses.js'));
+if (/fetch\(|XMLHttpRequest|eval\(|https?:\/\//.test(defensesJs)) fail('defenses.js contient un appel interdit');
+if (fs.existsSync(path.join(dist, 'blog', 'ssh-vm-labo'))) fail('les notes ne doivent plus être publiées');
+
+const cvText = execFileSync('pdftotext', [path.join(dist, 'cv-natan-viardot.pdf'), '-'], { encoding: 'utf8' });
+if (!cvText.includes('natan.viardot@gmail.com')) fail('le CV ne contient pas l’e-mail public');
+if (/\+33|0[1-9](?:[\s.-]?\d{2}){4}/.test(cvText)) fail('le CV contient un numéro de téléphone');
 
 const securityTxt = read(path.join(dist, '.well-known', 'security.txt'));
 for (const line of [
@@ -82,7 +99,7 @@ for (const line of [
 }
 
 const htmlFiles = walk(dist).filter((file) => file.endsWith('.html'));
-if (htmlFiles.length < 14) fail(`trop peu de pages HTML (${htmlFiles.length})`);
+if (htmlFiles.length < 8) fail(`trop peu de pages HTML (${htmlFiles.length})`);
 
 const origin = 'https://voidlark.me';
 const locales = {
@@ -91,10 +108,7 @@ const locales = {
 };
 const routes = {
   home: { fr: '/', en: '/' },
-  projects: { fr: '/projets/', en: '/projects/' },
-  contact: { fr: '/contact/', en: '/contact/' },
   legal: { fr: '/mentions/', en: '/legal/' },
-  blog: { fr: '/blog/', en: '/blog/' },
 };
 const urlPath = (locale, route) => `${locales[locale].prefix}${routes[route][locale]}`;
 const fileOf = (urlP) => path.join(dist, ...urlP.split('/').filter(Boolean), 'index.html');
@@ -112,7 +126,7 @@ for (const locale of Object.keys(locales)) {
   }
 }
 
-const allowedHosts = new Set(['voidlark.me', 'github.com', 'www.linkedin.com', 'datatracker.ietf.org']);
+const allowedHosts = new Set(['voidlark.me', 'github.com', 'www.linkedin.com']);
 const allowedEmails = new Set(['natan.viardot@gmail.com']);
 
 for (const [key, html] of Object.entries(pages)) {
@@ -123,8 +137,15 @@ for (const [key, html] of Object.entries(pages)) {
   if (!html.includes(`<link rel="canonical" href="${origin}${where}"`)) fail(`${where} : canonical inattendu`);
   if (!html.includes(`<meta property="og:locale" content="${meta.og}"`)) fail(`${where} : og:locale attendu ${meta.og}`);
   if (!html.includes('Natan Viardot')) fail(`${where} : nom absent`);
-  if (html.includes('<script')) fail(`${where} : script présent`);
-  if (!html.includes("script-src 'none'")) fail(`${where} : CSP sans script-src none`);
+  if (!html.includes("script-src 'self'")) fail(`${where} : CSP sans script-src self`);
+  if (route === 'home') {
+    if (!html.includes('src="/defenses.js"')) fail(`${where} : script defenses.js absent`);
+    if (!html.includes('Tester mes défenses') && !html.includes('Test my defenses')) {
+      fail(`${where} : bloc de simulation absent`);
+    }
+  } else if (html.includes('<script')) {
+    fail(`${where} : script inattendu`);
+  }
   for (const code of Object.keys(locales)) {
     const href = `${origin}${urlPath(code, route)}`;
     const re = new RegExp(`hreflang="${locales[code].lang}" href="${href}"`);
@@ -133,20 +154,15 @@ for (const [key, html] of Object.entries(pages)) {
 }
 
 const homeFr = pages['fr:home'] ?? '';
-const projectsFr = pages['fr:projects'] ?? '';
 for (const text of required) {
-  if (text.startsWith('https://github.com/thorfinn2/voidlark-')) {
-    if (!homeFr.includes(text) || !projectsFr.includes(text)) fail(`lien projet absent : ${text}`);
-  } else if (!homeFr.includes(text) && !projectsFr.includes(text) && !(pages['fr:contact'] ?? '').includes(text)) {
-    fail(`contenu obligatoire absent : ${text}`);
-  }
+  if (!homeFr.includes(text)) fail(`contenu obligatoire absent : ${text}`);
 }
 if (!(pages['en:home'] ?? '').includes('CCNA 200-301 in preparation')) {
   fail('accueil en sans CCNA 200-301 in preparation');
 }
-if ((pages['fr:projects'] ?? '').includes('github.com/thorfinn2/badge')) {
-  fail('lien GitHub inventé pour le lecteur de badge');
-}
+if (homeFr.includes('github.com/thorfinn2/badge')) fail('lien GitHub inventé pour le lecteur de badge');
+if (homeFr.includes('LocalStack ne filtre aucun paquet')) fail('ton d’audit restant sur Cloudlab');
+if (homeFr.includes('Le README indique')) fail('ton d’audit restant sur SecAPI');
 
 for (const file of htmlFiles) {
   const html = read(file);
@@ -167,16 +183,18 @@ for (const file of htmlFiles) {
       fail(`${rel} lien externe sans noopener noreferrer`);
     }
   }
-  const redirect = ['legal/index.html', 'projects/index.html', 'zh/index.html'].includes(rel);
+  const redirect = [
+    'legal/index.html',
+    'projects/index.html',
+    'projets/index.html',
+    'contact/index.html',
+    'blog/index.html',
+    'zh/index.html',
+    'en/projects/index.html',
+    'en/contact/index.html',
+    'en/blog/index.html',
+  ].includes(rel);
   if (!redirect && (html.match(/<h1[\s>]/g) ?? []).length !== 1) fail(`${rel} doit avoir un seul h1`);
-  if (/zh-Hans|\/zh\//.test(html) && !rel.startsWith('zh/')) {
-    // Les anciennes URL /zh/ ne doivent plus être des pages du site.
-  }
-}
-
-if (fs.existsSync(path.join(dist, 'zh', 'index.html'))) {
-  const zh = read(path.join(dist, 'zh', 'index.html'));
-  if (!zh.includes('url=/') && !zh.includes('href="/"')) fail('la redirection /zh/ est incomplète');
 }
 
 const notFound = read(path.join(dist, '404.html'));
@@ -194,6 +212,7 @@ for (const route of Object.keys(routes)) {
     }
   }
 }
+if (sitemap.includes('/blog/')) fail('sitemap contient encore le blog');
 
 if (failures.length > 0) {
   console.error(failures.map((item) => `- ${item}`).join('\n'));

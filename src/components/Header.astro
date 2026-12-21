@@ -14,10 +14,9 @@ import { site } from '../data/site';
 interface Props {
   locale: Locale;
   route: RouteKey;
-  paths?: Record<Locale, string>;
 }
 
-const { locale, route, paths } = Astro.props;
+const { locale, route } = Astro.props;
 const d = t(locale);
 const home = routePath(locale, 'home');
 const items = [
@@ -37,7 +36,7 @@ const items = [
         {
           locales.map((code) => (
             <a
-              href={route === 'post' && paths ? paths[code] : routePath(code, 'home')}
+              href={routePath(code, route === 'legal' ? 'legal' : 'home')}
               hreflang={htmlLang[code]}
               lang={htmlLang[code]}
               aria-label={languageName[code]}

@@ -1,0 +1,75 @@
+---
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale).defenses;
+---
+
+<section id="defenses" class="defenses" aria-labelledby="defenses-titre" data-defense-lab>
+  <h2 id="defenses-titre">{t(locale).home.defensesTitle}</h2>
+  <p class="section-lead">{t(locale).home.defensesLead}</p>
+
+  <div class="defense-tabs" role="tablist" aria-label={t(locale).home.defensesTitle}>
+    {
+      d.scenarios.map((scenario, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${scenario.id}`}
+          aria-controls={`panel-${scenario.id}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? 0 : -1}
+          data-defense-tab={scenario.id}
+        >
+          {scenario.tab}
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    d.scenarios.map((scenario, index) => (
+      <div
+        class="defense-panel"
+        role="tabpanel"
+        id={`panel-${scenario.id}`}
+        aria-labelledby={`tab-${scenario.id}`}
+        hidden={index !== 0}
+        data-defense-panel={scenario.id}
+      >
+        <h3>{scenario.title}</h3>
+        <p>{scenario.action}</p>
+        <svg class="defense-svg" viewBox="0 0 640 120" role="img" aria-label={scenario.title}>
+          <rect x="8" y="28" width="180" height="64" rx="8"></rect>
+          <rect x="230" y="28" width="180" height="64" rx="8"></rect>
+          <rect x="452" y="28" width="180" height="64" rx="8"></rect>
+          <path d="M188 60 H230"></path>
+          <path d="M410 60 H452"></path>
+          <text x="98" y="66" text-anchor="middle">{scenario.nodes[0]}</text>
+          <text x="320" y="66" text-anchor="middle">{scenario.nodes[1]}</text>
+          <text x="542" y="66" text-anchor="middle">{scenario.nodes[2]}</text>
+        </svg>
+        <button type="button" class="defense-run" data-defense-run={scenario.id}>
+          {d.run}
+        </button>
+        <p class="defense-result" data-defense-result={scenario.id} data-idle={d.idle} data-done={scenario.result}>
+          {d.idle}
+        </p>
+        <p class="label">{scenario.excerptLabel}</p>
+        <pre><code>{scenario.excerpt}</code></pre>
+        <p>
+          <a href={scenario.repo} rel="noopener noreferrer">
+            {scenario.repoLabel}
+            <span class="sr-only">{t(locale).ui.external}</span>
+          </a>
+        </p>
+      </div>
+    ))
+  }
+</section>
+
+<script src="/defenses.js" defer></script>

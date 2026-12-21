@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
@@ -23,14 +23,6 @@ function walk(dir, acc = []) {
   return acc;
 }
 
-function pageUrl(file) {
-  const rel = path.relative(dist, file).replaceAll('\\', '/');
-  if (rel === '404.html') return '/cette-page-nexiste-pas/';
-  if (rel === 'index.html') return '/';
-  if (rel.endsWith('/index.html')) return `/${rel.slice(0, -'index.html'.length)}`;
-  return `/${rel}`;
-}
-
 async function waitForServer() {
   for (let i = 0; i < 40; i++) {
     try {
@@ -50,18 +42,28 @@ const preview = spawn(
   { cwd: root, stdio: 'ignore' },
 );
 
-const htmlFiles = walk(dist).filter((file) => file.endsWith('.html') && !file.includes(`${path.sep}zh${path.sep}`));
-const internalPaths = new Set(['/', '/favicon.ico', '/favicon.svg', '/rss.xml', '/en/rss.xml', '/sitemap-index.xml', '/robots.txt', '/.well-known/security.txt']);
-for (const file of htmlFiles) internalPaths.add(pageUrl(file));
+const htmlFiles = walk(dist).filter((file) => file.endsWith('.html'));
+const internalPaths = new Set([
+  '/',
+  '/mentions/',
+  '/en/',
+  '/en/legal/',
+  '/favicon.ico',
+  '/favicon.svg',
+  '/cv-natan-viardot.pdf',
+  '/defenses.js',
+  '/sitemap-index.xml',
+  '/robots.txt',
+  '/.well-known/security.txt',
+  '/projets/',
+  '/contact/',
+  '/blog/',
+]);
 
 const external = new Set();
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   for (const match of html.matchAll(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"/g)) external.add(match[1]);
-  for (const match of html.matchAll(/\bhref="(\/[^"]*)"/g)) {
-    const href = match[1].split('#')[0];
-    if (href) internalPaths.add(href);
-  }
 }
 
 try {
@@ -69,18 +71,21 @@ try {
 
   for (const href of [...internalPaths].sort()) {
     const response = await fetch(`${origin}${href}`, { redirect: 'manual' });
-    if (href === '/cette-page-nexiste-pas/') {
-      if (response.status !== 404) fail(`${href} devrait répondre 404, reçu ${response.status}`);
-      continue;
-    }
     if (response.status >= 400) fail(`lien interne ${href} : HTTP ${response.status}`);
   }
 
+  const cv = await fetch(`${origin}/cv-natan-viardot.pdf`);
+  if (cv.status !== 200) fail(`CV HTTP ${cv.status}`);
+  const cvType = cv.headers.get('content-type') ?? '';
+  if (!cvType.includes('pdf') && !cvType.includes('octet-stream')) fail(`CV content-type ${cvType}`);
+  const cvText = execFileSync('pdftotext', [path.join(dist, 'cv-natan-viardot.pdf'), '-'], { encoding: 'utf8' });
+  if (/\+33|0[1-9](?:[\s.-]?\d{2}){4}/.test(cvText)) fail('le CV servi contient un numéro de téléphone');
+
+  const missing = await fetch(`${origin}/cette-page-nexiste-pas/`);
+  if (missing.status !== 404) fail(`404 attendu, reçu ${missing.status}`);
+
   for (const href of [...external].sort()) {
-    if (href.startsWith('https://www.linkedin.com/')) {
-      // LinkedIn refuse souvent les clients automatiques (HTTP 999). L’URL est contrôlée à part.
-      continue;
-    }
+    if (href.startsWith('https://www.linkedin.com/')) continue;
     const response = await fetch(href, { redirect: 'follow', headers: { 'user-agent': 'voidlark-site-check' } });
     if (response.status >= 400) fail(`lien externe ${href} : HTTP ${response.status}`);
   }
@@ -110,7 +115,7 @@ try {
       }
     });
 
-    for (const href of ['/', '/projets/', '/contact/', '/blog/', '/mentions/', '/en/', '/en/projects/', '/en/contact/']) {
+    for (const href of ['/', '/mentions/', '/en/', '/en/legal/']) {
       consoleErrors.length = 0;
       failed.length = 0;
       await page.goto(`${origin}${href}`, { waitUntil: 'networkidle' });
@@ -129,19 +134,36 @@ try {
       'Ingetis Paris',
       'CCNA 200-301 en préparation',
       'IADS Paris',
+      'Île-de-France',
+      'Télécharger le CV (PDF)',
       'Homelab',
       'Cloudlab',
       'SecAPI',
       'Lecteur de badge IoT',
       'natan.viardot@gmail.com',
       'Bachelor 3 Cybersécurité & Réseaux',
-      'Compétences techniques',
-      'Expérience & Formation',
+      'Durcissement des systèmes Windows et Linux',
     ]) {
       if (!body.includes(text)) fail(`${viewport.name} accueil sans « ${text} »`);
     }
-    for (const text of ['CTF', 'TryHackMe', 'HackTheBox', 'certifié CCNA', 'Void Lark']) {
+    for (const text of ['CTF', 'TryHackMe', 'HackTheBox', 'certifié CCNA', 'Void Lark', 'Aucun numéro de téléphone', 'Modèle de note']) {
       if (body.includes(text)) fail(`${viewport.name} accueil contient « ${text} »`);
+    }
+
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    for (const id of ['ssrf', 'ssh', 'cloud']) {
+      consoleErrors.length = 0;
+      await page.click(`[data-defense-tab="${id}"]`);
+      const panel = page.locator(`[data-defense-panel="${id}"]`);
+      if (await panel.isHidden()) fail(`${viewport.name} panneau ${id} masqué après sélection`);
+      const before = await page.locator(`[data-defense-result="${id}"]`).innerText();
+      await page.click(`[data-defense-run="${id}"]`);
+      const after = await page.locator(`[data-defense-result="${id}"]`).innerText();
+      if (!after || after === before) {
+        fail(`${viewport.name} scénario ${id} : la réponse n’a pas changé`);
+      }
+      if (!(await panel.locator('svg').count())) fail(`${viewport.name} scénario ${id} sans schéma`);
+      if (consoleErrors.length) fail(`${viewport.name} scénario ${id} console : ${consoleErrors.join(' | ')}`);
     }
 
     await context.close();

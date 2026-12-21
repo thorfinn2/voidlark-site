@@ -33,16 +33,14 @@ const d = t(locale);
             <p>
               <strong>{d.projectFields.proof}.</strong> {item.proof}
             </p>
-            <p class="repo">
-              {project.url ? (
+            {project.url && (
+              <p class="repo">
                 <a href={project.url} rel="noopener noreferrer">
                   {project.repo}
                   <span class="sr-only">{d.ui.external}</span>
                 </a>
-              ) : (
-                d.projectFields.noRepo
-              )}
-            </p>
+              </p>
+            )}
           </article>
         </li>
       );
