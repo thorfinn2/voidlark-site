@@ -91,14 +91,16 @@ if (/\+33|0[1-9](?:[\s.-]?\d{2}){4}/.test(cvText)) fail('le CV contient un numé
 
 const securityTxt = read(path.join(dist, '.well-known', 'security.txt'));
 for (const line of [
+  '# Bien vu — vous vérifiez aussi security.txt. Natan Viardot recherche une alternance en cybersécurité / réseaux.',
   'Contact: mailto:natan.viardot@gmail.com',
-  'Contact: https://github.com/thorfinn2',
-  'Expires: 2027-11-29T23:00:00.000Z',
-  'Preferred-Languages: fr, en',
   'Canonical: https://voidlark.me/.well-known/security.txt',
-  'Policy: https://voidlark.me/mentions/',
+  'Preferred-Languages: fr, en',
+  'Expires: 2027-12-31T23:59:59.000Z',
 ]) {
   if (!securityTxt.includes(line)) fail(`security.txt sans ${line}`);
+}
+if (!/^Contact: /m.test(securityTxt) || !/^Expires: /m.test(securityTxt)) {
+  fail('security.txt doit contenir Contact et Expires (RFC 9116)');
 }
 
 const htmlFiles = walk(dist).filter((file) => file.endsWith('.html'));

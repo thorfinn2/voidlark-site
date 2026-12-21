@@ -123,7 +123,7 @@ export const fr = {
         'Gérer le schéma SQL et la journalisation des passages.',
       ],
       stack: ['Raspberry Pi', 'SQL'],
-      proof: 'Projet BTS CIEL (dépôt privé) — conception du lecteur sur Raspberry Pi, schéma SQL et journalisation des passages.',
+      proof: 'Projet BTS CIEL validé en soutenance (dépôt privé).',
     },
   },
   projectFields: {
@@ -160,6 +160,7 @@ export const fr = {
         repo: 'https://github.com/thorfinn2/voidlark-secapi',
         repoLabel: 'voidlark-secapi',
         nodes: ['Visiteur', 'Contrôle SSRF', '169.254.169.254'],
+        log: 'ACTION=BLOCKED | RULE=ssrf-private-cidr | TARGET=169.254.169.254',
       },
       {
         id: 'ssh',
@@ -173,6 +174,7 @@ export const fr = {
         repo: 'https://github.com/thorfinn2/voidlark-homelab',
         repoLabel: 'voidlark-homelab',
         nodes: ['Poste non autorisé', 'ACL Tailscale', 'tag:linux'],
+        log: 'ACTION=BLOCKED | RULE=tailscale-acl-default-deny | PORT=22',
       },
       {
         id: 'cloud',
@@ -186,8 +188,21 @@ export const fr = {
         repo: 'https://github.com/thorfinn2/voidlark-cloudlab',
         repoLabel: 'voidlark-cloudlab',
         nodes: ['Dérive', 'Checkov + Lambda', 'Exposition refermée'],
+        log: 'ACTION=REMEDIATED | RULE=cloudlab-lambda-close-public | CHECK=checkov',
       },
     ],
+    logLabel: 'Journal',
+  },
+  attackSurface: {
+    title: 'Surface d’attaque de ce site',
+    points: [
+      'Site 100 % statique : pas de base de données ni de backend exposé.',
+      'Zéro cookie, zéro traceur.',
+      'Politique CSP stricte.',
+      'Code source auditable sur GitHub.',
+    ],
+    source: 'Dépôt GitHub',
+    security: 'security.txt',
   },
   notFound: {
     title: 'Page introuvable',

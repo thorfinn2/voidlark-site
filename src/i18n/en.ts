@@ -125,7 +125,7 @@ export const en: Dict = {
         'Handle the SQL schema and the logging of badge events.',
       ],
       stack: ['Raspberry Pi', 'SQL'],
-      proof: 'BTS CIEL project (private repository) — reader design on Raspberry Pi, SQL schema and logging of badge events.',
+      proof: 'BTS CIEL project validated in the oral defense (private repository).',
     },
   },
   projectFields: {
@@ -162,6 +162,7 @@ export const en: Dict = {
         repo: 'https://github.com/thorfinn2/voidlark-secapi',
         repoLabel: 'voidlark-secapi',
         nodes: ['Visitor', 'SSRF check', '169.254.169.254'],
+        log: 'ACTION=BLOCKED | RULE=ssrf-private-cidr | TARGET=169.254.169.254',
       },
       {
         id: 'ssh',
@@ -175,6 +176,7 @@ export const en: Dict = {
         repo: 'https://github.com/thorfinn2/voidlark-homelab',
         repoLabel: 'voidlark-homelab',
         nodes: ['Unauthorized host', 'Tailscale ACL', 'tag:linux'],
+        log: 'ACTION=BLOCKED | RULE=tailscale-acl-default-deny | PORT=22',
       },
       {
         id: 'cloud',
@@ -188,8 +190,21 @@ export const en: Dict = {
         repo: 'https://github.com/thorfinn2/voidlark-cloudlab',
         repoLabel: 'voidlark-cloudlab',
         nodes: ['Drift', 'Checkov + Lambda', 'Exposure closed'],
+        log: 'ACTION=REMEDIATED | RULE=cloudlab-lambda-close-public | CHECK=checkov',
       },
     ],
+    logLabel: 'Log',
+  },
+  attackSurface: {
+    title: 'Attack surface of this site',
+    points: [
+      'Fully static site: no database and no exposed backend.',
+      'No cookies and no trackers.',
+      'Strict CSP policy.',
+      'Source code auditable on GitHub.',
+    ],
+    source: 'GitHub repository',
+    security: 'security.txt',
   },
   notFound: {
     title: 'Page not found',

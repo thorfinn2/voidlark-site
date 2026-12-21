@@ -59,6 +59,8 @@ const d = t(locale).defenses;
         <p class="defense-result" data-defense-result={scenario.id} data-idle={d.idle} data-done={scenario.result}>
           {d.idle}
         </p>
+        <p class="label defense-log-label" data-defense-log-label={scenario.id} hidden>{d.logLabel}</p>
+        <pre class="defense-log" data-defense-log={scenario.id} hidden><code>{scenario.log}</code></pre>
         <p class="label">{scenario.excerptLabel}</p>
         <pre><code>{scenario.excerpt}</code></pre>
         <p>

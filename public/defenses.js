@@ -43,6 +43,10 @@
       if (!panel || !result) return;
       panel.classList.add('is-blocked');
       result.textContent = result.getAttribute('data-done') || '';
+      var logLabel = root.querySelector('[data-defense-log-label="' + id + '"]');
+      var log = root.querySelector('[data-defense-log="' + id + '"]');
+      if (logLabel) logLabel.hidden = false;
+      if (log) log.hidden = false;
     });
   });
 })();
