@@ -81,6 +81,9 @@ if (!fs.existsSync(path.join(dist, 'defenses.js'))) fail('defenses.js absent');
 const defensesJs = read(path.join(dist, 'defenses.js'));
 if (/fetch\(|XMLHttpRequest|eval\(|https?:\/\//.test(defensesJs)) fail('defenses.js contient un appel interdit');
 if (fs.existsSync(path.join(dist, 'blog', 'ssh-vm-labo'))) fail('les notes ne doivent plus être publiées');
+if (fs.existsSync(path.join(dist, 'rss.xml')) || fs.existsSync(path.join(dist, 'en', 'rss.xml'))) {
+  fail('le flux RSS ne doit plus être publié');
+}
 
 const cvText = execFileSync('pdftotext', [path.join(dist, 'cv-natan-viardot.pdf'), '-'], { encoding: 'utf8' });
 if (!cvText.includes('natan.viardot@gmail.com')) fail('le CV ne contient pas l’e-mail public');
