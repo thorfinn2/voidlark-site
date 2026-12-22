@@ -74,6 +74,13 @@ try {
     if (response.status >= 400) fail(`lien interne ${href} : HTTP ${response.status}`);
   }
 
+  const security = await fetch(`${origin}/.well-known/security.txt`);
+  if (security.status !== 200) fail(`security.txt HTTP ${security.status}`);
+  const securityBody = await security.text();
+  if (!securityBody.includes('Contact: mailto:natan.viardot@gmail.com')) {
+    fail('security.txt sans Contact: mailto:natan.viardot@gmail.com');
+  }
+
   const cv = await fetch(`${origin}/cv-natan-viardot.pdf`);
   if (cv.status !== 200) fail(`CV HTTP ${cv.status}`);
   const cvType = cv.headers.get('content-type') ?? '';
@@ -140,6 +147,8 @@ try {
       'Cloudlab',
       'SecAPI',
       'Lecteur de badge IoT',
+      'Projet BTS CIEL validé en soutenance (dépôt privé).',
+      'Surface d’attaque de ce site',
       'natan.viardot@gmail.com',
       'Bachelor 3 Cybersécurité & Réseaux',
       'Durcissement des systèmes Windows et Linux',
@@ -157,13 +166,53 @@ try {
       const panel = page.locator(`[data-defense-panel="${id}"]`);
       if (await panel.isHidden()) fail(`${viewport.name} panneau ${id} masqué après sélection`);
       const before = await page.locator(`[data-defense-result="${id}"]`).innerText();
+      if (!(await page.locator(`[data-defense-log="${id}"]`).isHidden())) {
+        fail(`${viewport.name} scénario ${id} : journal visible avant simulation`);
+      }
       await page.click(`[data-defense-run="${id}"]`);
       const after = await page.locator(`[data-defense-result="${id}"]`).innerText();
       if (!after || after === before) {
         fail(`${viewport.name} scénario ${id} : la réponse n’a pas changé`);
       }
       if (!(await panel.locator('svg').count())) fail(`${viewport.name} scénario ${id} sans schéma`);
+      const log = page.locator(`[data-defense-log="${id}"]`);
+      if (await log.isHidden()) fail(`${viewport.name} scénario ${id} : journal masqué après simulation`);
+      const logText = await log.innerText();
+      const expectedLog = {
+        ssrf: 'ACTION=BLOCKED | RULE=ssrf-private-cidr | TARGET=169.254.169.254',
+        ssh: 'ACTION=BLOCKED | RULE=tailscale-acl-default-deny | PORT=22',
+        cloud: 'ACTION=REMEDIATED | RULE=cloudlab-lambda-close-public | CHECK=checkov',
+      }[id];
+      if (!logText.includes(expectedLog)) {
+        fail(`${viewport.name} scénario ${id} : journal inattendu « ${logText} »`);
+      }
+      const overflowAfter = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (overflowAfter > 1) fail(`${viewport.name} scénario ${id} déborde de ${overflowAfter}px`);
       if (consoleErrors.length) fail(`${viewport.name} scénario ${id} console : ${consoleErrors.join(' | ')}`);
+    }
+
+    await page.locator('.attack-surface summary').click();
+    const surfaceOpen = await page.locator('.attack-surface').evaluate((el) => el.open);
+    if (!surfaceOpen) fail(`${viewport.name} surface d’attaque non ouverte`);
+    const surfaceText = await page.locator('.attack-surface').innerText();
+    for (const text of ['100 % statique', 'Zéro cookie', 'CSP stricte', 'auditable sur GitHub', 'security.txt']) {
+      if (!surfaceText.includes(text)) fail(`${viewport.name} surface d’attaque sans « ${text} »`);
+    }
+    const overflowSurface = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (overflowSurface > 1) fail(`${viewport.name} surface d’attaque déborde de ${overflowSurface}px`);
+
+    consoleErrors.length = 0;
+    failed.length = 0;
+    await page.goto(`${origin}/en/`, { waitUntil: 'networkidle' });
+    if (consoleErrors.length) fail(`${viewport.name} /en/ console : ${consoleErrors.join(' | ')}`);
+    const enBody = await page.locator('body').innerText();
+    for (const text of [
+      'IoT badge reader',
+      'BTS CIEL project validated in the oral defense (private repository).',
+      'Attack surface of this site',
+      'CCNA 200-301 in preparation',
+    ]) {
+      if (!enBody.includes(text)) fail(`${viewport.name} accueil en sans « ${text} »`);
     }
 
     await context.close();
